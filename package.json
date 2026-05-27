@@ -1,0 +1,33 @@
+{
+  "name": "raizes-do-nordeste-api",
+  "version": "1.0.0",
+  "description": "API RESTful para gerenciamento de usuários e pedidos da rede Raízes do Nordeste",
+  "main": "src/app.js",
+  "scripts": {
+    "dev": "node src/app.js",
+    "prisma:studio": "npx prisma studio",
+    "prisma:migrate": "npx prisma migrate dev",
+    "prisma:generate": "npx prisma generate"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "prisma",
+    "sqlite",
+    "api-rest"
+  ],
+  "author": "Roberto Dias dos Santos",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "prisma": "^6.19.3",
+    "swagger-jsdoc": "^6.3.0",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

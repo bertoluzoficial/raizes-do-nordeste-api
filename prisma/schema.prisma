@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum CanalPedido {
+  APP
+  TOTEM
+  BALCAO
+  PICKUP
+  WEB
+}
+
+model Usuario {
+  id       Int    @id @default(autoincrement())
+  nome     String
+  email    String @unique
+  telefone String
+ senha    String
+  perfil   String
+
+  pedidos Pedido[]
+}
+
+model Pedido {
+  id           Int           @id @default(autoincrement())
+  usuarioId    Int
+  unidadeId    Int
+  statusPedido String
+  canalPedido  CanalPedido
+  valorTotal   Float
+  dataPedido   DateTime      @default(now())
+  pagamentos   Pagamento[]
+
+  usuario Usuario @relation(fields: [usuarioId], references: [id])
+}
+
+model Pagamento {
+  id       Int      @id @default(autoincrement())
+  pedidoId Int
+  metodo   String
+  status   String   @default("PENDENTE")
+  valor    Float
+  criadoEm DateTime @default(now())
+
+  pedido Pedido @relation(fields: [pedidoId], references: [id])
+}
